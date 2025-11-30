@@ -1,0 +1,124 @@
+/* ===========================
+   Reset & Base
+   =========================== */
+body {
+  margin: 0;
+  font-family: 'Roboto', Arial, sans-serif;
+  line-height: 1.6;
+  color: #2C3E50;
+  background-color: #fdfdfd;
+}
+
+h1, h2, h3 {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  color: #7F8C8D;
+}
+
+/* ===========================
+   Links
+   =========================== */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+a:hover, a:focus {
+  color: #18BC9C;
+  outline: none;
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+button, .btn {
+  background-color: #18BC9C;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover, .btn:hover,
+button:focus, .btn:focus {
+  background-color: #E74C3C;
+  transform: scale(1.05);
+  outline: none;
+}
+
+/* ===========================
+   Forms
+   =========================== */
+input, select, textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #18BC9C;
+  box-shadow: 0 0 6px rgba(24,188,156,0.4);
+  outline: none;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ===========================
+   Routes Section
+   =========================== */
+.routes ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.routes li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.routes li:last-child {
+  border-bottom: none;
+}
+
+/* ===========================
+   Booking Section
+   =========================== */
+.booking form {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.booking label {
+  font-weight: bold;
+  color: #2C3E50;
+}
+
+.booking button {
+  width: 100%; /* booking-specific tweak */
+}

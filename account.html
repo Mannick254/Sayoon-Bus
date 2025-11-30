@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayoon Bus Service - Account</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header, footer {
+      background: #18BC9C;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+    }
+    .profile-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #18BC9C;
+      margin-bottom: 1rem;
+    }
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+    .default-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #ccc url('images/default-avatar.png') center/cover no-repeat;
+      display: inline-block;
+    }
+    .profile-info label {
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .profile-info input, select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    table th {
+      background: #18BC9C;
+      color: #fff;
+    }
+    .btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #18BC9C;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn:hover {
+      background: #E74C3C;
+    }
+    footer {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Sayoon Bus Service</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Login Section -->
+    <section class="profile-container" id="login-section">
+      <h2>Login to Your Account</h2>
+      <form id="login-form">
+        <label for="login-email">Email:</label>
+        <input type="email" id="login-email" required>
+
+        <label for="login-password">Password:</label>
+        <input type="password" id="login-password" required>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+      <p>New here? <a href="#register-section">Register</a></p>
+    </section>
+
+    <!-- Register Section -->
+    <section class="profile-container" id="register-section">
+      <h2>Register New Account</h2>
+      <form id="register-form">
+        <label for="register-name">Full Name:</label>
+        <input type="text" id="register-name" placeholder="Your Name" required>
+
+        <label for="register-mobile">Mobile Number:</label>
+        <input type="tel" id="register-mobile" placeholder="+254 700 123 456" required>
+
+        <label for="register-email">Email:</label>
+        <input type="email" id="register-email" placeholder="you@example.com" required>
+
+        <label for="register-password">Password:</label>
+        <input type="password" id="register-password" placeholder="Enter password" required>
+
+        <button type="submit" class="btn">Register</button>
+      </form>
+      <p>Already have an account? <a href="#login-section">Login</a></p>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-container" id="profile-section" style="display:none;">
+      <h2>Update Your Profile</h2>
+
+      <!-- Avatar -->
+      <div id="avatar-container">
+        <div class="default-avatar" id="default-avatar"></div>
+        <img id="user-avatar" class="avatar" style="display:none;" alt="User Avatar">
+      </div>
+
+      <!-- Upload photo -->
+      <input type="file" id="upload-photo" accept="image/*">
+      <canvas id="crop-canvas" style="display:none;"></canvas>
+
+      <!-- Profile info -->
+      <div class="profile-info">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" placeholder="+254 700 123 456" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+
+      <button class="btn" id="save-profile">Save Profile</button>
+    </section>
+
+    <!-- Booking History -->
+    <section class="profile-container" id="booking-history">
+      <h2>My Bookings</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Route</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#SAY12345</td>
+            <td>Nairobi → Mombasa</td>
+            <td>2025-12-01</td>
+            <td>Confirmed</td>
+            <td>
+              <button class="btn">Download Ticket</button>
+              <button class="btn">Cancel</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="profile-container" id="payment-methods">
+      <h2>Payment Methods</h2>
+      <form>
+        <label for="payment">Choose Default Payment:</label>
+        <select id="payment" name="payment">
+          <option value="mpesa">M-Pesa</option>
+          <option value="airtel">Airtel Money</option>
+          <option value="card">Credit/Debit Card</option>
+        </select>
+        <button class="btn">Save Payment Method</button>
+      </form>
+    </section>
+
+    <!-- Loyalty Points -->
+    <section class="profile-container" id="loyalty">
+      <h2>Loyalty & Rewards</h2>
+      <p>You have <strong>120 points</strong>. Redeem for discounts on your next trip!</p>
+      <form>
+        <label for="promo">Promo Code:</label>
+        <input type="text" id="promo" placeholder="Enter promo code">
+        <button class="btn">Apply</button>
+      </form>
+    </section>
+
+    <!-- Support -->
+    <section class="profile-container" id="support">
+      <h2>Need Help?</h2>
+      <p>💬 <a href="https://wa.me/254700123456" target="_blank">Chat with us on WhatsApp</a></p>
+      <p>📧 <a href="mailto:support@sayoonbus.co.ke">Email Support</a></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Sayoon Bus Service. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="account.js" defer></script>
+</body>
+</html>

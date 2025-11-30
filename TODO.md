@@ -1,0 +1,6 @@
+- [x] Fix CSS file links in HTML files (change "css/styles.css" to "css/style.css")
+- [ ] Add missing dependencies to sayoon-server/package.json (bcryptjs, jsonwebtoken, mongoose, validator, helmet, morgan, express-rate-limit)
+- [ ] Add "type": "module" to sayoon-server/package.json for ES modules
+- [ ] Implement missing backend routes: /api/profile, /api/profile/avatar, /api/bookings, /api/payment-method, /api/promo/validate
+- [ ] Install dependencies using npm install
+- [ ] Test server startup

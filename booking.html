@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayoon Bus Service – Booking</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="keywords" content="Sayoon Bus Service, Bus Booking Kenya, Nairobi Mombasa Kisumu Eldoret Garissa, Online Bus Tickets">
+  <meta name="description" content="Book your Sayoon Bus Service tickets online. Safe, reliable, and affordable travel across Kenya.">
+  <meta name="author" content="Sayoon Bus Service">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <style>
+    .booking form {
+      max-width: 600px;
+      margin: 1rem auto;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    .booking label {
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .booking input, .booking select {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .btn {
+      margin-top: 1rem;
+      padding: 0.75rem 1.5rem;
+      background: #18BC9C;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn:hover {
+      background: #E74C3C;
+    }
+    .seat-selection {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .seats {
+      display: grid;
+      grid-template-columns: repeat(4, 60px);
+      gap: 10px;
+      justify-content: center;
+    }
+    .seat {
+      padding: 10px;
+      background: #eee;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .seat.selected {
+      background: #18BC9C;
+      color: #fff;
+    }
+    #booking-summary {
+      display: none;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #f0f0f0;
+      border-radius: 8px;
+    }
+    .reviews {
+      margin-top: 2rem;
+      background: #fafafa;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    .reviews blockquote {
+      margin: 0.5rem 0;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <!-- Accessibility skip link -->
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <!-- Header -->
+  <header role="banner">
+    <nav class="navbar" role="navigation">
+      <div class="logo">Sayoon Bus Service</div>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="route.html">Routes</a></li>
+        <li><a href="booking.html" class="active">Booking</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html">Account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="content">
+    <section class="hero">
+      <h1>Book Your Ticket</h1>
+      <p>Safe, reliable, and affordable travel across Kenya. Reserve your seat today.</p>
+    </section>
+
+    <section class="booking">
+      <h2>Ticket Reservation Form</h2>
+      <form id="booking-form">
+        <label for="trip-type">Trip Type:</label>
+        <select id="trip-type" name="trip-type" required>
+          <option value="one-way">One Way</option>
+          <option value="return">Return</option>
+        </select>
+
+        <label for="from">From:</label>
+        <input type="text" id="from" name="from" placeholder="Departure city" required>
+
+        <label for="to">To:</label>
+        <input type="text" id="to" name="to" placeholder="Destination city" required>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="seats">Seats:</label>
+        <input type="number" id="seats" name="seats" min="1" max="10" required>
+
+        <label for="class">Seat Class:</label>
+        <select id="class" name="class" required>
+          <option value="standard">Standard</option>
+          <option value="comfort">Comfort</option>
+          <option value="luxury">Luxury</option>
+        </select>
+
+        <label for="passenger">Passenger Name:</label>
+        <input type="text" id="passenger" name="passenger" placeholder="Full name" required>
+
+        <label for="promo">Promo Code:</label>
+        <input type="text" id="promo" name="promo" placeholder="Enter promo code">
+
+        <label for="payment">Payment Method:</label>
+        <select id="payment" name="payment" required>
+          <option value="mpesa">M-Pesa</option>
+          <option value="airtel">Airtel Money</option>
+          <option value="card">Credit/Debit Card</option>
+        </select>
+
+        <button type="submit" class="btn">Search Buses</button>
+      </form>
+    </section>
+
+    <!-- Seat Selection -->
+    <section id="seat-selection" class="seat-selection">
+      <h2>Select Your Seat</h2>
+      <div class="seats">
+        <button class="seat">1A</button>
+        <button class="seat">1B</button>
+        <button class="seat">2A</button>
+        <button class="seat">2B</button>
+        <button class="seat">3A</button>
+        <button class="seat">3B</button>
+        <button class="seat">4A</button>
+        <button class="seat">4B</button>
+      </div>
+    </section>
+
+    <!-- Booking Summary -->
+    <section id="booking-summary">
+      <h2>Booking Summary</h2>
+      <p id="summary-details"></p>
+      <div id="payment-details" style="display: none; margin-top: 1rem;">
+        <h3>Payment Details</h3>
+        <p><strong>Pay to:</strong> 0759871145</p>
+        <p><strong>Name:</strong> Nickson Okoth</p>
+        <p><strong>Amount:</strong> <span id="payment-amount"></span></p>
+        <p style="color: #E74C3C; font-weight: bold;">Please send payment to the above number and confirm below.</p>
+      </div>
+      <button class="btn" id="confirm-pay-btn">Confirm & Pay</button>
+    </section>
+
+    <!-- Extras -->
+    <section class="extras">
+      <h2>Why Book Online?</h2>
+      <ul>
+        <li>✅ Instant seat confirmation</li>
+        <li>✅ Flexible payment options</li>
+        <li>✅ Access to exclusive promo codes</li>
+        <li>✅ Easy ticket management via your account</li>
+      </ul>
+      <p>💬 Need help? <a href="https://wa.me/254700123456" target="_blank">Chat with us on WhatsApp</a></p>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reviews">
+      <h2>What Our Passengers Say</h2>
+      <blockquote>"Safe and comfortable journey every time!" – Mary, Nairobi</blockquote>
+      <blockquote>"Affordable and reliable service." – James, Mombasa</blockquote>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="footer-columns">
+      <article class="footer-column">
+        <p>
+          <a href="https://play.google.com/store/apps/details?id=sayoonbus">Android App</a> |
+          <a href="https://apps.apple.com/store/apps/details?id=sayoonbus">iOS App</a>
+        </p>
+      </article>
+      <article class="footer-column">
+        <ul class="footer-links">
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#faq">FAQs</a></li>
+        </ul>
+      </article>
+      <article class="footer-column">
+        <p>&copy; 2025 Sayoon Bus Service. All rights reserved.</p>
+      </article>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Auto-fill booking form based on route query string
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const routeParam = params.get('route');
+
+      if (routeParam) {
+        // Split route string like "nairobi-mombasa"
+        const parts = routeParam.split('-');
+        if (parts.length === 2) {
+          const fromCity = parts[0];
+          const toCity = parts[1];
+
+          // Capitalize first letter for nicer display
+          const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
+          const fromInput = document.getElementById('from');
+          const toInput = document.getElementById('to');
+
+          if (fromInput) fromInput.value = capitalize(fromCity);
+          if (toInput) toInput.value = capitalize(toCity);
+        }
+      }
+    });
+
+    // Seat selection logic
+    document.querySelectorAll('.seat').forEach(seat => {
+      seat.addEventListener('click', () => {
+        seat.classList.toggle('selected');
+      });
+    });
+
+    // Booking form logic
+    const bookingForm = document.getElementById('booking-form');
+    const summarySection = document.getElementById('booking-summary');
+    const summaryDetails = document.getElementById('summary-details');
+    const confirmPayButton = document.querySelector('#booking-summary .btn');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Collect form data
+      const formData = new FormData(bookingForm);
+      const data = Object.fromEntries(formData.entries());
+
+      // Display summary
+      summaryDetails.textContent = `Trip: ${data['trip-type']}, From: ${data.from}, To: ${data.to}, Date: ${data.date}, Seats: ${data.seats}, Class: ${data.class}, Passenger: ${data.passenger}, Payment: ${data.payment}`;
+      summarySection.style.display = 'block';
+    });
+
+    // Confirm & Pay logic
+    confirmPayButton.addEventListener('click', () => {
+      alert('Payment processed successfully! Your booking is confirmed.');
+      // Reset form or redirect as needed
+      bookingForm.reset();
+      summarySection.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
